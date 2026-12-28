@@ -1,0 +1,40 @@
+{% extends "registrations/base.html" %}
+{% block content %}
+<main>
+  <section class="hero">
+    <div class="hero-copy">
+      <span class="eyebrow">IDEAS • PEOPLE • POSSIBILITIES</span>
+      <h1>Make your next<br><em>big moment</em> happen.</h1>
+      <p>Meet curious minds, learn something new, and build connections that move you forward. Your seat is waiting.</p>
+      <a class="primary-btn" href="#register">Explore events <span>↘</span></a>
+      <div class="stats"><div><strong>03</strong><small>Curated events</small></div><div><strong>{{ count }}+</strong><small>Registered guests</small></div><div><strong>1 day</strong><small>Full of inspiration</small></div></div>
+    </div>
+    <div class="hero-art">
+      <div class="art-circle"></div><div class="art-card card-one"><span>✳</span><b>CREATE</b><small>Something new</small></div>
+      <div class="art-card card-two"><span>↗</span><b>CONNECT</b><small>With your people</small></div>
+      <div class="art-label">GOOD THINGS<br>START HERE.</div>
+    </div>
+  </section>
+  <section class="events">
+    <div class="section-heading"><div><span class="eyebrow">WHAT'S ON</span><h2>Find your kind of event.</h2></div><p>Choose a session and save your spot.</p></div>
+    <div class="event-grid">
+      <article class="event-card purple"><div class="event-icon">⌘</div><span>TECHNOLOGY</span><h3>Tech Summit 2027</h3><p>Discover the ideas shaping tomorrow's digital world.</p><div class="event-meta">◷ 10:00 AM – 4:00 PM &nbsp; · &nbsp; Main Auditorium</div></article>
+      <article class="event-card peach"><div class="event-icon">✎</div><span>CREATIVE</span><h3>Design Workshop</h3><p>Turn bold ideas into thoughtful, user-friendly experiences.</p><div class="event-meta">◷ 11:00 AM – 1:00 PM &nbsp; · &nbsp; Design Lab</div></article>
+      <article class="event-card mint"><div class="event-icon">◎</div><span>COMMUNITY</span><h3>Startup Meetup</h3><p>Share your journey and meet the next generation of founders.</p><div class="event-meta">◷ 2:00 PM – 5:00 PM &nbsp; · &nbsp; Innovation Hub</div></article>
+    </div>
+  </section>
+  <section class="register-section" id="register">
+    <div class="register-intro"><span class="eyebrow">YOUR NEXT CHAPTER</span><h2>Save your<br><em>seat.</em></h2><p>Fill in a few details and you're all set. We can't wait to see you there.</p><div class="mini-note">✦ &nbsp; It only takes a minute to register.</div></div>
+    <div class="form-panel"><h3>Event registration</h3><p class="form-sub">Please enter your details below.</p>
+      {% if messages %}{% for message in messages %}<div class="alert">{{ message }}</div>{% endfor %}{% endif %}
+      <form method="post">{% csrf_token %}
+        {% for field in form %}
+        <div class="field"><label for="{{ field.id_for_label }}">{{ field.label }}</label>{{ field }}{% if field.errors %}<small class="error">{{ field.errors|striptags }}</small>{% endif %}</div>
+        {% endfor %}
+        <button class="submit-btn" type="submit">Complete registration <span>↗</span></button>
+      </form>
+      <small class="privacy">By registering, you agree to receive event-related updates.</small>
+    </div>
+  </section>
+</main>
+{% endblock %}

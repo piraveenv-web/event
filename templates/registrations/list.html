@@ -1,0 +1,7 @@
+{% extends "registrations/base.html" %}
+{% block content %}
+<main class="list-page"><span class="eyebrow">EVENTLY DATABASE</span><h1>Guest <em>registrations</em></h1><p class="list-sub">A list of people registered for upcoming events.</p>
+<div class="table-wrap"><table><thead><tr><th>Name</th><th>Email</th><th>Phone</th><th>Event</th><th>Registered</th></tr></thead><tbody>
+{% for item in registrations %}<tr><td>{{ item.full_name }}</td><td>{{ item.email }}</td><td>{{ item.phone }}</td><td>{{ item.event_name }}</td><td>{{ item.registered_at|date:"d M Y, H:i" }}</td></tr>{% empty %}<tr><td colspan="5" class="empty">No registrations yet. <a href="/">Register the first guest.</a></td></tr>{% endfor %}
+</tbody></table></div></main>
+{% endblock %}
